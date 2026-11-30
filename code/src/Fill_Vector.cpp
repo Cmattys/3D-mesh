@@ -89,11 +89,11 @@ void Fill_Vector::export_data(){
     }
 
     //Debugage 
-    
+    /*
     std::cout<<"x : " <<Point[0][0]<<std::endl;
     std::cout<<"y : " <<Point[0][1]<<std::endl;
     std::cout<<"z : " <<Point[0][2]<<std::endl;
-    
+    */
 
     // On fait la même chose pour les faces
     while (current_line[0]!='f'){
@@ -135,14 +135,14 @@ std::sort(Face.begin(), Face.end(),
     }
 );
     //Debug
-    
+    /*
     std::cout<<"F1 : " <<Face[0][0]<<std::endl;
     std::cout<<"F2 : " <<Face[0][1]<<std::endl;
     std::cout<<"F3 : " <<Face[0][2]<<std::endl;
     
     std::cout << "3 premières faces apres tri pour test :"
         << std::endl;
-
+    
 for (int i = 0; i < 3 && i < Face.size(); i++)
 {
     std::cout << "Face " << i << " : ("
@@ -151,6 +151,7 @@ for (int i = 0; i < 3 && i < Face.size(); i++)
             << Face[i][2] << ")"
             << std::endl;
 }
+*/
 }
 const std::vector<std::array<float,3>>& Fill_Vector::getPoints() const {
     return Point;
