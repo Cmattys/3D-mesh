@@ -8,7 +8,7 @@
 #include "Shader.h"
 #include "Mesh_Renderer.h"
 #include "Camera.h"
-#include "Mouse.h"
+#include "InteractionManager.h"
 
 int main() {
     // --- Chargement du fichier obj dans nos classes ---
@@ -53,12 +53,17 @@ int main() {
     renderer.updateFromMesh(&Me);
     renderer.setRenderMode(RenderMode::WIREFRAME);
 
-    // Initialisation de la caméra et liaison de la souris
+    // Initialisation de la caméra et du gestionnaire d'interactions
     Camera camera;
-    camera.focusOnMesh(points); // Cadrage, vitesses et farPlane réglés automatiquement !
+    camera.focusOnMesh(points); // Cadrage, vitesses et farPlane réglés automatiquement
 
-    Mouse mouse(&camera);
-    mouse.attachToWindow(window);
+    InteractionManager interaction(&camera, &Me, &renderer, 1280, 720);
+    interaction.attachToWindow(window);
+
+    std::cout << "=== Controles ===" << std::endl;
+    std::cout << "Camera : ZQSD/Espace/Shift | Clic Molette = Rotation | Clic Droit = Pan | Molette = Zoom" << std::endl;
+    std::cout << "Affichage : 1 = Plein | 2 = Fil de fer | 3 = Points" << std::endl;
+    std::cout << "Edition (Clic Gauche) : F1 = Flip Edge | F2 = Split Edge | F3 = Suppr Face | F4 = Suppr Sommet | F5 = Creer Face" << std::endl;
 
     // Variables pour calculer le deltaTime
     float deltaTime = 0.0f;
@@ -81,7 +86,24 @@ int main() {
         if (glfwGetKey(window, GLFW_KEY_3) == GLFW_PRESS)
             renderer.setRenderMode(RenderMode::POINTS);    // Sommets
 
-        // 3. Déplacements de la caméra au clavier (ZQSD/WASD + Espace/Shift)
+        // 3. Sélection de l'outil d'édition topologique (clic gauche)
+        if (glfwGetKey(window, GLFW_KEY_F1) == GLFW_PRESS) {
+            interaction.setTool(EditTool::FLIP_EDGE);
+        }
+        if (glfwGetKey(window, GLFW_KEY_F2) == GLFW_PRESS) {
+            interaction.setTool(EditTool::SPLIT_EDGE);
+        }
+        if (glfwGetKey(window, GLFW_KEY_F3) == GLFW_PRESS) {
+            interaction.setTool(EditTool::DELETE_FACE);
+        }
+        if (glfwGetKey(window, GLFW_KEY_F4) == GLFW_PRESS) {
+            interaction.setTool(EditTool::DELETE_VERTEX);
+        }
+        if (glfwGetKey(window, GLFW_KEY_F5) == GLFW_PRESS) {
+            interaction.setTool(EditTool::CREATE_FACE);
+        }
+
+        // 4. Déplacements de la caméra au clavier (ZQSD/WASD + Espace/Shift)
         if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
             camera.processKeyboard(Direction::FORWARD, deltaTime);
         if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
@@ -95,14 +117,14 @@ int main() {
         if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
             camera.processKeyboard(Direction::DOWN, deltaTime);
 
-        // 4. Effacer l'écran
+        // 5. Effacer l'écran
         glClearColor(0.15f, 0.15f, 0.18f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        // 5. Dessiner l'objet en passant l'adresse de la caméra
+        // 6. Dessiner l'objet en passant l'adresse de la caméra
         renderer.draw(&camera);
 
-        // 6. Échanger les buffers et récupérer les événements
+        // 7. Échanger les buffers et récupérer les événements
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
