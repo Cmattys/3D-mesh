@@ -74,5 +74,6 @@ public:
 private:
     // Recalcule les vecteurs front, right et up à partir des angles d'Euler (yaw, pitch)
     void updateCameraVectors();
+    glm::vec3 target;
 };
 

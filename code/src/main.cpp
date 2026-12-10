@@ -12,7 +12,7 @@
 
 int main() {
     // --- Chargement du fichier obj dans nos classes ---
-    FileReader lecteur("../Fichier_obj/jointure_v2.obj");
+    FileReader lecteur("../Fichier_obj/cerf.obj");
     Fill_Vector Tab(lecteur);
     Tab.export_data();
     const std::vector<std::array<float,3>>& points = Tab.getPoints();
