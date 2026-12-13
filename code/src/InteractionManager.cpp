@@ -3,25 +3,31 @@
 #include <cfloat>
 #include <cmath>
 #include <iostream>
+#include <string>
 
 InteractionManager::InteractionManager(Camera* cam, Mesh* m, Mesh_Renderer* rend, int w, int h)
     : camera(cam),
-    mesh(m),
-    renderer(rend),
-    windowWidth(w),
-    windowHeight(h),
-    currentTool(EditTool::FLIP_EDGE),
+      mesh(m),
+      renderer(rend),
+      windowWidth(w),
+      windowHeight(h),
+      currentTool(EditTool::FLIP_EDGE),
+      window(nullptr),
+      currentRenderMode(RenderMode::WIREFRAME),
       lastX(w * 0.5f),
       lastY(h * 0.5f),
-    firstMouse(true) {}
+      firstMouse(true) {}
 
-void InteractionManager::attachToWindow(GLFWwindow* window) {
+void InteractionManager::attachToWindow(GLFWwindow* win) {
+    window = win;
     glfwSetWindowUserPointer(window, this);
 
     glfwSetCursorPosCallback(window, InteractionManager::cursorPosCallback);
     glfwSetScrollCallback(window, InteractionManager::scrollCallback);
     glfwSetMouseButtonCallback(window, InteractionManager::mouseButtonCallback);
     glfwSetFramebufferSizeCallback(window, InteractionManager::framebufferSizeCallback);
+
+    updateWindowTitle();
 }
 
 void InteractionManager::updateWindowSize(int w, int h) {
@@ -35,7 +41,42 @@ void InteractionManager::setTool(EditTool tool) {
     if (currentTool != tool) {
         currentTool = tool;
         selectedVertices.clear();
+        updateWindowTitle();
     }
+}
+
+void InteractionManager::setRenderMode(RenderMode mode) {
+    if (currentRenderMode != mode) {
+        currentRenderMode = mode;
+        if (renderer) {
+            renderer->setRenderMode(mode);
+        }
+        updateWindowTitle();
+    }
+}
+
+void InteractionManager::updateWindowTitle() {
+    if (!window) return;
+
+    std::string modeStr;
+    switch (currentRenderMode) {
+        case RenderMode::FILL:      modeStr = "Plein"; break;
+        case RenderMode::WIREFRAME: modeStr = "Fil de fer"; break;
+        case RenderMode::POINTS:    modeStr = "Points"; break;
+    }
+
+    std::string toolStr;
+    switch (currentTool) {
+        case EditTool::FLIP_EDGE:     toolStr = "Flip Edge"; break;
+        case EditTool::SPLIT_EDGE:    toolStr = "Split Edge"; break;
+        case EditTool::DELETE_FACE:   toolStr = "Suppr Face"; break;
+        case EditTool::DELETE_VERTEX: toolStr = "Suppr Sommet"; break;
+        case EditTool::CREATE_FACE:   toolStr = "Creer Face"; break;
+        case EditTool::NONE:          toolStr = "Aucun"; break;
+    }
+
+    std::string title = "Viewer 3D Mesh | Affichage : " + modeStr + " | Edition : " + toolStr;
+    glfwSetWindowTitle(window, title.c_str());
 }
 
 float InteractionManager::computePickThreshold() const {

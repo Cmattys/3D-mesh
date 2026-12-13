@@ -12,7 +12,7 @@
 
 int main() {
     // --- Chargement du fichier obj dans nos classes ---
-    FileReader lecteur("../Fichier_obj/cerf.obj");
+    FileReader lecteur("../Fichier_obj/jointure_v2.obj");
     Fill_Vector Tab(lecteur);
     Tab.export_data();
     const std::vector<std::array<float,3>>& points = Tab.getPoints();
@@ -80,11 +80,11 @@ int main() {
         if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
             glfwSetWindowShouldClose(window, true);
         if (glfwGetKey(window, GLFW_KEY_1) == GLFW_PRESS)
-            renderer.setRenderMode(RenderMode::FILL);      // Plein
+            interaction.setRenderMode(RenderMode::FILL);      // Plein
         if (glfwGetKey(window, GLFW_KEY_2) == GLFW_PRESS)
-            renderer.setRenderMode(RenderMode::WIREFRAME); // Arêtes
+            interaction.setRenderMode(RenderMode::WIREFRAME); // Arêtes
         if (glfwGetKey(window, GLFW_KEY_3) == GLFW_PRESS)
-            renderer.setRenderMode(RenderMode::POINTS);    // Sommets
+            interaction.setRenderMode(RenderMode::POINTS);    // Sommets
 
         // 3. Sélection de l'outil d'édition topologique (clic gauche)
         if (glfwGetKey(window, GLFW_KEY_F1) == GLFW_PRESS) {
