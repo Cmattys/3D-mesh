@@ -99,9 +99,6 @@ int main() {
         if (glfwGetKey(window, GLFW_KEY_F4) == GLFW_PRESS) {
             interaction.setTool(EditTool::DELETE_VERTEX);
         }
-        if (glfwGetKey(window, GLFW_KEY_F5) == GLFW_PRESS) {
-            interaction.setTool(EditTool::CREATE_FACE);
-        }
 
         // 4. Déplacements de la caméra au clavier (ZQSD/WASD + Espace/Shift)
         if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
